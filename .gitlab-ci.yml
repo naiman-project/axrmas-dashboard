@@ -1,30 +1,16 @@
+# The Docker image that will be used to build your app
 image: node:10
- 
-cache:
-  paths:
-    - ./dashboard/node_modules/
- 
-before_script:
-  - cd ./dashboard    # enter the React app directory
-  - rm -rf build     # remove the existing build
-  - CI=false npm install     # install required packages
- 
-pages:
-  stage: deploy
-  environment: Production
+create-pages:
+  pages:
+    # The folder that contains the files to be exposed at the Page URL
+    publish: public
+  rules:
+    # This ensures that only pushes to the default branch will trigger
+    # a pages deploy
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+  # Functions that should be executed before the build script is run
+  before_script:
+    - npm ci
   script:
-    - CI=false npm run build     # build the React app, set CI=false because CI=true treats all warnings as errors
-    - cp build/index.html build/404.html     # reroute to index
-    - ls
-    - cd ..
-    - cd ..      # return to project root directory
-    - mkdir public       # make public directory in root for deployment due to artifact path only allowing /public
-    - ls
-    - mv ./dashboard/build/* public       # move build contents to new /public directory
-    - export
-  artifacts:
-    paths:
-      - public       # only allow paths in project root directory for some reason
-  only:
-    refs:
-      - master,develop       # deploy contents in master and develop branches
+    - npm install
+    - npm run build
