@@ -1,6 +1,6 @@
 # Narrative Generator and Dashboard Component
 
-This repository contains a prototype implementation of the **Narrative Generator** and the **Dashboard** for our research project _A Multi-Level Explainability Framework for BDI Agents_. You can directly access the deployed web application **[here](https://yan-elena.github.io/agent-explanation/)**.
+This repository contains a prototype implementation of the **Narrative Generator** and the **Dashboard** for our research project _A Multi-Level Explainability Framework for BDI Agents_. You can directly access the deployed web application **[here](https://explanation-component-813901.pages.emse.fr/)**.
 
 ## A Multi-Level Explainability Framework for Engineering and Understanding BDI Agents
 
@@ -13,7 +13,7 @@ The primary levels of abstraction identified in this study are as follows:
 
 ## Usage
 
-1a. Try it out at **[https://yan-elena.github.io/agent-explanation](https://yan-elena.github.io/agent-explanation/)** without installing anything.
+1a. Try it out at **[https://explanation-component-813901.pages.emse.fr/](https://explanation-component-813901.pages.emse.fr/)** without installing anything.
 
 1b. If you wish to use it locally, you need to have [Node.js](https://nodejs.org/en) installed. Then you can follow the instructions below:
 
@@ -57,4 +57,4 @@ Some events are associated with an explanation of a previous event that caused i
 
 
 ## Examples
-You can also use the log files in the `/examples` folder generated for the `alice-bob` and `domestic-robot`[(repo)](https://github.com/yan-elena/domestic-robot-example) running examples to try our multi-level explainability framework.
+You can also use the log files in the `/examples` folder generated for the `alice-bob` and `domestic-robot`[(repo)](https://gitlab.emse.fr/explainability-nmas/domestic-robot-example) running examples to try our multi-level explainability framework.
