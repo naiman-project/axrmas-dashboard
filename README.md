@@ -1,6 +1,6 @@
-# Narrative Generator Component
+# Narrative Generator and Dashboard Component
 
-This repository contains a prototype implementation of the **Narrative Generator** for our research project _A Multi-Level Explainability Framework for BDI Agents_. You can directly access the deployed web application **[here](https://yan-elena.github.io/agent-explanation/)**.
+This repository contains a prototype implementation of the **Narrative Generator** and the **Dashboard** for our research project _A Multi-Level Explainability Framework for BDI Agents_. You can directly access the deployed web application **[here](https://yan-elena.github.io/agent-explanation/)**.
 
 ## A Multi-Level Explainability Framework for Engineering and Understanding BDI Agents
 
