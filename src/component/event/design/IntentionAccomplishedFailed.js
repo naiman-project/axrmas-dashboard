@@ -1,6 +1,5 @@
 import Event from "../Event";
 import {Level} from "../../../model/Level";
-import React from "react";
 
 function IntentionAccomplishedFailed(props) {
     const event = props.event.message
@@ -8,7 +7,7 @@ function IntentionAccomplishedFailed(props) {
     let description = "Intention "
     let type
 
-    const goalRemoved = props.log.slice(0, props.log.indexOf(props.event)).findLast(e => e.message.type === "GoalRemoved" && e.message.event.goalInfo.intention.value.id === id)
+    const goalRemoved = props.log.slice(0, props.log.indexOf(props.event)).findLast(e => e.message.type === "GoalRemoved" && e.message.event.goalInfo.intention.value?.id === id)
     const explanation = [props.log.slice(0, props.log.indexOf(props.event)).findLast(e => e.message.type === "ExternalActionFinished")]
 
     if (goalRemoved) {

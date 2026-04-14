@@ -9,6 +9,10 @@ function NewBelief(props) {
     const functor= beliefEvent.functor
     const belief = beliefEvent.literal
     const source = beliefEvent.source.value ? beliefEvent.source.value : ""
+
+    const normStateFunctors = ["active", "fulfilled", "unfulfilled", "inactive", "sanction"]
+    if (normStateFunctors.includes(functor) && String(source).includes("npli")) return
+
     const cycleEvents = getCycleEvents(props.log, props.log.indexOf(props.event))
     const beliefDeed = cycleEvents.find(e => e.message.type === "ExecutedDeed" && e.message.event.deedInfo.type.includes("Bel") && e.message.event.deedInfo.term.includes(functor));
     let eventType = "New Belief"
