@@ -1,9 +1,11 @@
-import React, {useState} from "react";
+import React, {useContext, useState} from "react";
 import {Button} from "react-bootstrap";
 import EventExplanationPage from "../../pages/EventExplanationPage";
 
+
 function Event(props) {
 
+    
     const string = (props.type + " " + props.description + " " + props.info + " " + props.timestamp).toLowerCase()
     const filter = props.filter.toLowerCase()
 
@@ -33,7 +35,7 @@ function Event(props) {
     };
 
     if (props.description) {
-        props.description.split("\n").forEach(item => {
+        props.description.split("\n- ").forEach(item => {
             description.push(highlightMatchingText(item, filter));
             description.push(<br/>);
         });

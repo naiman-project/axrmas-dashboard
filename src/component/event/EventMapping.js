@@ -25,6 +25,20 @@ import NewSpeechActMessage from "./implementation/speechActMessageEvent/NewSpeec
 import SelectedMessage from "./implementation/speechActMessageEvent/SelectedMessage";
 import SendMessage from "./implementation/speechActMessageEvent/SendMessage";
 import PlanSelected from "./implementation/goalEvent/PlanSelected";
+
+import ObligationActivated from "./implementation/normEvent/ObligationActivated";
+import ObligationFulfilled from "./implementation/normEvent/ObligationFulfilled";
+import ObligationUnfulfilled from "./implementation/normEvent/ObligationUnfulfilled";
+import ObligationInactive from "./implementation/normEvent/ObligationInactive";
+import ProhibitionActivated from "./implementation/normEvent/ProhibitionActivated";
+import ProhibitionFulfilled from "./implementation/normEvent/ProhibitionFulfilled";
+import ProhibitionUnfulfilled from "./implementation/normEvent/ProhibitionUnfulfilled";
+import ProhibitionInactive from "./implementation/normEvent/ProhibitionInactive";
+import PermissionActivated from "./implementation/normEvent/PermissionActivated";
+import PermissionInactive from "./implementation/normEvent/PermissionInactive";
+import SanctionRuleApplicable from "./implementation/normEvent/SanctionRuleApplicable";
+import SanctionCreatedImpl from "./implementation/normEvent/SanctionCreated";
+
 import GoalAchievedAndRemoved from "./design/GoalAchievedAndRemoved";
 import ActionExecuted from "./design/ActionExecuted";
 import NewBelief from "./design/NewBelief";
@@ -32,6 +46,11 @@ import BDIBeliefRemoved from "./design/BeliefRemoved";
 import NewIntention from "./design/NewIntention";
 import NewGoal from "./design/NewGoal";
 import IntentionAccomplishedFailed from "./design/IntentionAccomplishedFailed";
+import NormActivated from "./design/NormActivated";
+import NormFulfilled from "./design/NormFulfilled";
+import NormUnfulfilled from "./design/NormUnfulfilled";
+import NormInactive from "./design/NormInactive";
+import SanctionCreatedDesign from "./design/SanctionCreated";
 
 const EventMapping = {
     ExecutedDeed: {implementation: <ExecutedDeed/>, design: <></>},
@@ -60,7 +79,21 @@ const EventMapping = {
     MailBoxMessages: {implementation: <MailBoxMessages/>, design: <></>},
     NewSpeechActMessage: {implementation: <NewSpeechActMessage/>, design: <></>},
     SelectedMessage: {implementation: <SelectedMessage/>, design: <></>},
-    SendMessage: {implementation: <SendMessage/>, design: <ActionExecuted/>}
+    SendMessage: {implementation: <SendMessage/>, design: <ActionExecuted/>},
+
+    ObligationActivated:    {implementation: <ObligationActivated/>,    design: <NormActivated/>},
+    ObligationFulfilled:    {implementation: <ObligationFulfilled/>,    design: <NormFulfilled/>},
+    ObligationUnfulfilled:  {implementation: <ObligationUnfulfilled/>,  design: <NormUnfulfilled/>},
+    ObligationInactive:     {implementation: <ObligationInactive/>,     design: <NormInactive/>},
+    ProhibitionActivated:   {implementation: <ProhibitionActivated/>,   design: <NormActivated/>},
+    ProhibitionFulfilled:   {implementation: <ProhibitionFulfilled/>,   design: <NormFulfilled/>},
+    ProhibitionUnfulfilled: {implementation: <ProhibitionUnfulfilled/>, design: <NormUnfulfilled/>},
+    ProhibitionInactive:    {implementation: <ProhibitionInactive/>,    design: <NormInactive/>},
+    PermissionActivated:    {implementation: <PermissionActivated/>,    design: <NormActivated/>},
+    PermissionInactive:     {implementation: <PermissionInactive/>,     design: <NormInactive/>},
+    SanctionRuleApplicable:    {implementation: <SanctionRuleApplicable/>,    design: <></>},
+    SanctionCreated:        {implementation: <SanctionCreatedImpl/>,    design: <SanctionCreatedDesign/>},
+
 };
 
 export default EventMapping;
