@@ -32,7 +32,15 @@ function ObligationActivated(props) {
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    const explanation = [...activationEvents, ...maintenanceEvents]
+    // GoalCreated matching the obligation's aim — agent committed to the obligated task
+    const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
+    const goalCreatedEvent = aimFunctor
+        ? logBefore.findLast(e =>
+            e.message.type === "GoalCreated" &&
+            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
+        : null
+
+    const explanation = [...activationEvents, ...maintenanceEvents, goalCreatedEvent].filter(Boolean)
 
     updateNormState("ObligationActivated", normInfo)
 
