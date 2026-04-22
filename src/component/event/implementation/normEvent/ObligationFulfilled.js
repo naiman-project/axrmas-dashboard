@@ -38,21 +38,12 @@ function ObligationFulfilled(props) {
         )
     }
 
-    // Fallback: BeliefAdded for the aim
-    const aimBelief = !goalAchieved ? logBefore.findLast(e =>
-        e.message.type === "BeliefAdded"
-        && e.message.event.beliefInfo?.functor === aimFunctor
-    ) : null
+    const fulfillEvent = goalAchieved || null
 
-    const fulfillEvent = goalAchieved || aimBelief
-
-    // Description: mention how the obligation was fulfilled
     let fulfillPart
     if (goalAchieved) {
         const state = goalAchieved.message.event.result ?? goalAchieved.message.event.goalStates
         fulfillPart = "\n- Goal state: " + state
-    } else if (aimBelief) {
-        fulfillPart = "\n- Aim belief added to belief base"
     } else {
         fulfillPart = ""
     }
