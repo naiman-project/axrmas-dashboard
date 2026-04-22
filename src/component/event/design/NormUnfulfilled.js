@@ -17,16 +17,19 @@ function NormUnfulfilled(props) {
 
     let extraEvent = null
     if (normInfo.normType === "obligation") {
-        // For obligation: find GoalRemoved(failed/suspended) or GoalSuspended for the aim
         const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
         let goalRemoved = logBefore.findLast(e =>
             e.message.type === "GoalRemoved"
             && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
+            && (e.message.event.result === "failed" || e.message.event.result === "dropped"
+                || e.message.event.goalStates === "failed" || e.message.event.goalStates === "dropped")
         )
         if (!goalRemoved) {
             goalRemoved = logAfter.find(e =>
                 e.message.type === "GoalRemoved"
                 && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
+                && (e.message.event.result === "failed" || e.message.event.result === "dropped"
+                    || e.message.event.goalStates === "failed" || e.message.event.goalStates === "dropped")
             )
         }
         const goalSuspended = logBefore.findLast(e =>
@@ -34,18 +37,7 @@ function NormUnfulfilled(props) {
             && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
         )
         extraEvent = goalRemoved || goalSuspended
-        // If no goal event, check for state deadline BeliefAdded
-        if (!extraEvent && normInfo.stateDeadline?.value) {
-            const dlFunctor = normInfo.stateDeadline.value.includes("(")
-                ? normInfo.stateDeadline.value.split("(")[0]
-                : normInfo.stateDeadline.value
-            extraEvent = logBefore.findLast(e =>
-                e.message.type === "BeliefAdded"
-                && e.message.event.beliefInfo?.functor?.startsWith(dlFunctor)
-            )
-        }
     } else if (normInfo.normType === "prohibition") {
-        // For prohibition: GoalRemoved(achieved) means agent completed the prohibited goal
         const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
         let goalAchieved = logBefore.findLast(e =>
             e.message.type === "GoalRemoved"
@@ -59,21 +51,7 @@ function NormUnfulfilled(props) {
                 && (e.message.event.result === "achieved" || e.message.event.goalStates === "achieved")
             )
         }
-        // Fallback: find the violating action
-        if (!goalAchieved) {
-            extraEvent = logBefore.findLast(e =>
-                (e.message.type === "SelectPlanEvent"
-                    && e.message.event.event?.startsWith(aimFunctor))
-                || (e.message.type === "IntentionCreated"
-                    && e.message.event.intentionInfo?.trigger?.startsWith(aimFunctor))
-                || (e.message.type === "GoalCreated"
-                    && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
-                || (e.message.type === "ExecutedDeed"
-                    && e.message.event.deedInfo?.term?.startsWith(aimFunctor))
-            )
-        } else {
-            extraEvent = goalAchieved
-        }
+        extraEvent = goalAchieved || null
     }
 
     const explanation = [activatedEvent, extraEvent].filter(Boolean)
