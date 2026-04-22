@@ -32,28 +32,12 @@ function ProhibitionUnfulfilled(props) {
         )
     }
 
-    // Fallback: find the violating action that caused the prohibition breach
-    const violatingAction = !goalAchieved ? logBefore.findLast(e =>
-        (e.message.type === "SelectPlanEvent"
-            && e.message.event.event?.startsWith(aimFunctor))
-        || (e.message.type === "IntentionCreated"
-            && e.message.event.intentionInfo?.trigger?.startsWith(aimFunctor))
-        || (e.message.type === "GoalCreated"
-            && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
-        || (e.message.type === "ExecutedDeed"
-            && e.message.event.deedInfo?.term?.startsWith(aimFunctor))
-        || (e.message.type === "PlanSelected"
-            && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
-    ) : null
-
-    const violationEvent = goalAchieved || violatingAction
+    const violationEvent = goalAchieved || null
 
     let violationPart
     if (goalAchieved) {
         const state = goalAchieved.message.event.result ?? goalAchieved.message.event.goalStates
         violationPart = "\n- Goal state: " + state
-    } else if (violatingAction) {
-        violationPart = "\n- Violated by: " + violatingAction.message.type
     } else {
         violationPart = ""
     }
