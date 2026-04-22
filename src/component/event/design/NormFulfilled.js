@@ -15,29 +15,23 @@ function NormFulfilled(props) {
     const activatedEvent = logBefore.findLast(e => e.message.type === activatedType
         && e.message.event.normInfo.normId === normInfo.normId)
 
-    let aimEvent = null
-    if (normInfo.normType === "obligation") {
-        const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
-        // GoalRemoved(achieved) may appear BEFORE or AFTER this event
-        let goalAchieved = logBefore.findLast(e =>
+    const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
+
+    let goalRemoved = logBefore.findLast(e =>
+        e.message.type === "GoalRemoved"
+        && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
+    )
+    if (!goalRemoved) {
+        goalRemoved = logAfter.find(e =>
             e.message.type === "GoalRemoved"
             && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
-            && (e.message.event.result === "achieved" || e.message.event.goalStates === "achieved")
         )
-        if (!goalAchieved) {
-            goalAchieved = logAfter.find(e =>
-                e.message.type === "GoalRemoved"
-                && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
-                && (e.message.event.result === "achieved" || e.message.event.goalStates === "achieved")
-            )
-        }
-        // Fallback: BeliefAdded for the aim
-        const aimBelief = !goalAchieved ? logBefore.findLast(e =>
-            e.message.type === "BeliefAdded"
-            && e.message.event.beliefInfo?.functor === aimFunctor
-        ) : null
-        aimEvent = goalAchieved || aimBelief
     }
+    const aimBelief = !goalRemoved ? logBefore.findLast(e =>
+        e.message.type === "BeliefAdded"
+        && e.message.event.beliefInfo?.functor === aimFunctor
+    ) : null
+    const aimEvent = goalRemoved || aimBelief
 
     const explanation = [activatedEvent, aimEvent].filter(Boolean)
 
