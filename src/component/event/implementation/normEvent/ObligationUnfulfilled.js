@@ -46,7 +46,7 @@ function ObligationUnfulfilled(props) {
         const result = goalRemoved.message.event.result ?? goalRemoved.message.event.goalStates
         causePart = "\n- Goal state: " + result
     } else if (goalSuspended) {
-        causePart = "\n- Goal state: suspended"
+        causePart = "\n- Goal state: dropped"
     } else {
         causePart = "\n- Deadline expired (aim never attempted)"
     }
