@@ -31,7 +31,21 @@ function ProhibitionActivated(props) {
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    const explanation = [...activationEvents, ...maintenanceEvents]
+    // GoalRemoved / GoalSuspended matching the prohibition's aim — agent dropped or suspended
+    // the prohibited goal, which may have triggered the activation condition
+    const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
+    const goalRemovedEvent = aimFunctor
+        ? logBefore.findLast(e =>
+            e.message.type === "GoalRemoved" &&
+            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
+        : null
+    const goalSuspendedEvent = aimFunctor
+        ? logBefore.findLast(e =>
+            e.message.type === "GoalSuspended" &&
+            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
+        : null
+
+    const explanation = [...activationEvents, ...maintenanceEvents, goalRemovedEvent, goalSuspendedEvent].filter(Boolean)
 
     updateNormState("ProhibitionActivated", normInfo)
 
