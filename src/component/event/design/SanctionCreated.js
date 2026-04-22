@@ -28,7 +28,26 @@ function SanctionCreated(props) {
         && (normId ? e.message.event.normInfo.normId.includes(normId) : true)
     )
 
-    const explanation = [normViolation].filter(Boolean)
+    const sanctionRuleApplied = logBefore.findLast(e =>
+        e.message.type === "SanctionRuleApplicable"
+        && e.message.event.sanctionInfo.normId === normId
+        && e.message.event.sanctionInfo.sanction === sanctionInfo.sanction
+    )
+
+    const applicableConditionStr = sanctionRuleApplied?.message.event.sanctionInfo.applicableCondition?.value
+    const applicableFunctor = applicableConditionStr && applicableConditionStr.trim() !== "true"
+        ? (applicableConditionStr.includes("(")
+            ? applicableConditionStr.split("(")[0].trim()
+            : applicableConditionStr.trim())
+        : null
+
+    const applicableBeliefEvent = applicableFunctor
+        ? logBefore.findLast(e =>
+            e.message.type === "BeliefAdded"
+            && e.message.event.beliefInfo?.functor === applicableFunctor)
+        : null
+
+    const explanation = [normViolation, sanctionRuleApplied, applicableBeliefEvent].filter(Boolean)
 
     return (
         <Event type="Sanction Created" description={description}
