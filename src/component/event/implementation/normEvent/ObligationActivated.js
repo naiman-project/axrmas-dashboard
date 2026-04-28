@@ -25,17 +25,19 @@ function ObligationActivated(props) {
         + "\n- Activation condition: " + activationStr
         + deadlinePart + sanctionsPart
 
-    const logBefore = props.log.slice(0, props.log.indexOf(props.event))
+    const currentIdx = props.log.indexOf(props.event)
+    const logBefore = props.log.slice(0, currentIdx)
+    const logAfter = props.log.slice(currentIdx + 1)
 
     // Parse activation condition to find the belief events that caused it
     const activationEvents = findConditionCauses(activationStr, logBefore)
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    // GoalCreated matching the obligation's aim — agent committed to the obligated task
+    // GoalCreated matching the obligation's aim — agent committed to the obligated task after activation
     const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
     const goalCreatedEvent = aimFunctor
-        ? logBefore.findLast(e =>
+        ? logAfter.find(e =>
             e.message.type === "GoalCreated" &&
             e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
         : null
