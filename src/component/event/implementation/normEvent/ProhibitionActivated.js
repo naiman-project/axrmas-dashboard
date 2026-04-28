@@ -37,7 +37,9 @@ function ProhibitionActivated(props) {
     const goalRemovedEvent = aimFunctor
         ? logBefore.findLast(e =>
             e.message.type === "GoalRemoved" &&
-            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
+            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor) &&
+            (e.message.event.result === "failed" || e.message.event.result === "dropped" ||
+             e.message.event.goalStates === "failed" || e.message.event.goalStates === "dropped"))
         : null
     const goalSuspendedEvent = aimFunctor
         ? logBefore.findLast(e =>
