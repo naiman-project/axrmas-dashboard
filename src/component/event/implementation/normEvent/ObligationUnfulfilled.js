@@ -22,7 +22,10 @@ function ObligationUnfulfilled(props) {
     const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
-    let goalRemoved = logBefore.findLast(e =>
+    const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0
+    const window = props.log.slice(activatedIdx, currentIdx)
+
+    let goalRemoved = window.findLast(e =>
         e.message.type === "GoalRemoved"
         && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
     )
@@ -33,12 +36,19 @@ function ObligationUnfulfilled(props) {
         )
     }
 
-    const goalSuspended = logBefore.findLast(e =>
+    const goalSuspended = window.findLast(e =>
         e.message.type === "GoalSuspended"
         && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
     )
 
     const goalEvent = goalRemoved || goalSuspended
+
+    const DEADLINE_FUNCTORS = ["expired", "deadline", "ttl", "now", "tick", "timeout", "time"]
+    const deadlineBelief = window.findLast(e =>
+        e.message.type === "BeliefAdded"
+        && (DEADLINE_FUNCTORS.includes(e.message.event.beliefInfo?.functor)
+            || e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
+    )
 
     // Build description based on what caused the unfulfillment
     let causePart
@@ -56,7 +66,7 @@ function ObligationUnfulfilled(props) {
         + "\n- Aim: " + normInfo.aim
         + causePart + deadlinePart + sanctionsPart
 
-    const explanation = [activatedEvent, goalEvent].filter(Boolean)
+    const explanation = [activatedEvent, goalEvent, deadlineBelief].filter(Boolean)
 
     updateNormState("ObligationUnfulfilled", normInfo)
 
