@@ -28,14 +28,18 @@ function ProhibitionFulfilled(props) {
         ? normInfo.stateDeadline.value.split("(")[0].trim()
         : normInfo.stateDeadline?.value?.trim()
 
-    const logBefore = props.log.slice(0, props.log.indexOf(props.event))
+    const currentIdx = props.log.indexOf(props.event)
+    const logBefore = props.log.slice(0, currentIdx)
 
     const activatedEvent = logBefore.findLast(e => e.message.type === "ProhibitionActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
+    const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0
+    const window = props.log.slice(activatedIdx, currentIdx)
+
     // GoalRemoved (failed/dropped) — the agent abandoned the prohibited aim without achieving it
     const goalRemovedEvent = aimFunctor
-        ? logBefore.findLast(e =>
+        ? window.findLast(e =>
             e.message.type === "GoalRemoved" &&
             e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor) &&
             (e.message.event.result === "failed" || e.message.event.result === "dropped" ||
@@ -43,11 +47,13 @@ function ProhibitionFulfilled(props) {
         : null
 
     // BeliefAdded for the state deadline — deadline condition became true
-    const deadlineBeliefEvent = deadlineFunctor
-        ? logBefore.findLast(e =>
-            e.message.type === "BeliefAdded" &&
-            e.message.event.beliefInfo?.functor === deadlineFunctor)
-        : null
+    const DEADLINE_FUNCTORS = ["expired", "deadline", "ttl", "now", "tick", "timeout", "time"]
+    const deadlineBeliefEvent = window.findLast(e =>
+        e.message.type === "BeliefAdded" &&
+        (e.message.event.beliefInfo?.functor === deadlineFunctor ||
+         DEADLINE_FUNCTORS.includes(e.message.event.beliefInfo?.functor) ||
+         e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
+    )
 
     const fulfillEvent = goalRemovedEvent || deadlineBeliefEvent
 
