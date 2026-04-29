@@ -19,7 +19,7 @@ function ObligationUnfulfilled(props) {
     const logBefore = props.log.slice(0, currentIdx)
     const logAfter = props.log.slice(currentIdx + 1)
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActivated"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActive"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0

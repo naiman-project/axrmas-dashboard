@@ -24,7 +24,7 @@ function PermissionInactive(props) {
     const maintenanceStr = normInfo.maintenanceCondition?.value
     const activationStr = normInfo.activationCondition?.value
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "PermissionActivated"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "PermissionActive"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     const maintenanceCauses = findInactiveCauses(maintenanceStr, logBefore)

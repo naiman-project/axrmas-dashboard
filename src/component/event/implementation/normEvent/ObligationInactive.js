@@ -19,7 +19,7 @@ function ObligationInactive(props) {
     const maintenanceStr = normInfo.maintenanceCondition.value
     const activationStr = normInfo.activationCondition.value
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActivated"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActive"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     // Inactive = condition stopped being true (inverse of activation)

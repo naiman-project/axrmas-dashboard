@@ -6,7 +6,7 @@ function NormInactive(props) {
     const normName = ((normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId)).replace(/^n_/, "")
 
     const activatedType = normInfo.normType.charAt(0).toUpperCase()
-        + normInfo.normType.slice(1) + "Activated"
+        + normInfo.normType.slice(1) + "Active"
 
     const logBefore = props.log.slice(0, props.log.indexOf(props.event))
     const maintenanceStr = normInfo.maintenanceCondition.value

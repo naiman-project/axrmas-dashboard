@@ -51,9 +51,9 @@ export function getCycleEvents(log, index) {
 export function updateNormState(eventType, normInfo) {
     const normId = normInfo.normId
     switch (eventType) {
-        case "ObligationActivated":
-        case "ProhibitionActivated":
-        case "PermissionActivated":
+        case "ObligationActive":
+        case "ProhibitionActive":
+        case "PermissionActive":
             agentState.norm.active[normId] = normInfo
             break
         case "ObligationFulfilled":

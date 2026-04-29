@@ -2,7 +2,7 @@ import Event from "../../Event"
 import {Level} from "../../../../model/Level"
 import {updateNormState} from "../../../../model/agentState"
 
-function ProhibitionActivated(props) {
+function PermissionActive(props) {
     const normInfo = props.event.message.event.normInfo
     const normName = normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId
 
@@ -15,15 +15,11 @@ function ProhibitionActivated(props) {
             ? "\n- Deadline: " + normInfo.stateDeadline.value
             : ""
 
-    const sanctionsPart = normInfo.ifUnfulfilledSanctions.length > 0
-        ? "\n- If violated: " + normInfo.ifUnfulfilledSanctions.join(", ")
-        : "\n- If violated: none"
-
-    const description = "ProhibitionActivated: norm " + normName
+    const description = "PermissionActive: norm " + normName
         + "\n- Agent: " + normInfo.agent
         + "\n- Aim: " + normInfo.aim
         + "\n- Activation condition: " + activationStr
-        + deadlinePart + sanctionsPart
+        + deadlinePart
 
     const logBefore = props.log.slice(0, props.log.indexOf(props.event))
 
@@ -31,28 +27,12 @@ function ProhibitionActivated(props) {
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    // GoalRemoved / GoalSuspended matching the prohibition's aim — agent dropped or suspended
-    // the prohibited goal, which may have triggered the activation condition
-    const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
-    const goalRemovedEvent = aimFunctor
-        ? logBefore.findLast(e =>
-            e.message.type === "GoalRemoved" &&
-            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor) &&
-            (e.message.event.result === "failed" || e.message.event.result === "dropped" ||
-             e.message.event.goalStates === "failed" || e.message.event.goalStates === "dropped"))
-        : null
-    const goalSuspendedEvent = aimFunctor
-        ? logBefore.findLast(e =>
-            e.message.type === "GoalSuspended" &&
-            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
-        : null
+    const explanation = [...activationEvents, ...maintenanceEvents]
 
-    const explanation = [...activationEvents, ...maintenanceEvents, goalRemovedEvent, goalSuspendedEvent].filter(Boolean)
-
-    updateNormState("ProhibitionActivated", normInfo)
+    updateNormState("PermissionActive", normInfo)
 
     return (
-        <Event type="Prohibition Activated" description={description}
+        <Event type="Permission Active" description={description}
                timestamp={props.event.timestamp} filter={props.filter}
                log={props.log} level={Level.IMPLEMENTATION} explanation={explanation}/>
     )
@@ -76,4 +56,4 @@ function findConditionCauses(conditionStr, logBefore) {
     ).filter(Boolean)
 }
 
-export default ProhibitionActivated
+export default PermissionActive

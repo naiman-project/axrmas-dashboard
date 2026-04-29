@@ -1,7 +1,7 @@
 import Event from "../Event"
 import {Level} from "../../../model/Level"
 
-function NormActivated(props) {
+function NormActive(props) {
     const normInfo = props.event.message.event.normInfo
     const normName = ((normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId)).replace(/^n_/, "")
 
@@ -61,10 +61,10 @@ function NormActivated(props) {
                 + "expires: " + (normInfo.timeDeadline.value || normInfo.stateDeadline.value || "when condition drops")
             break
         default:
-            description = "Norm " + r(normName) + " activated for " + r(normInfo.agent)
+            description = "Norm " + r(normName) + " active for " + r(normInfo.agent)
     }
 
-    const type = "Norm Activated"
+    const type = "Norm Active"
 
     return (
         <Event type={type} description={description}
@@ -91,4 +91,4 @@ function findConditionCauses(conditionStr, logBefore) {
     ).filter(Boolean)
 }
 
-export default NormActivated
+export default NormActive

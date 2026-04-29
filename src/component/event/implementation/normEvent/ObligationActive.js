@@ -2,7 +2,7 @@ import Event from "../../Event"
 import {Level} from "../../../../model/Level"
 import {updateNormState} from "../../../../model/agentState"
 
-function PermissionActivated(props) {
+function ObligationActive(props) {
     const normInfo = props.event.message.event.normInfo
     const normName = normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId
 
@@ -15,24 +15,39 @@ function PermissionActivated(props) {
             ? "\n- Deadline: " + normInfo.stateDeadline.value
             : ""
 
-    const description = "PermissionActivated: norm " + normName
+    const sanctionsPart = normInfo.ifUnfulfilledSanctions.length > 0
+        ? "\n- If unfulfilled: " + normInfo.ifUnfulfilledSanctions.join(", ")
+        : "\n- If unfulfilled: none"
+
+    const description = "ObligationActive: norm " + normName
         + "\n- Agent: " + normInfo.agent
         + "\n- Aim: " + normInfo.aim
         + "\n- Activation condition: " + activationStr
-        + deadlinePart
+        + deadlinePart + sanctionsPart
 
-    const logBefore = props.log.slice(0, props.log.indexOf(props.event))
+    const currentIdx = props.log.indexOf(props.event)
+    const logBefore = props.log.slice(0, currentIdx)
+    const logAfter = props.log.slice(currentIdx + 1)
 
+    // Parse activation condition to find the belief events that caused it
     const activationEvents = findConditionCauses(activationStr, logBefore)
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    const explanation = [...activationEvents, ...maintenanceEvents]
+    // GoalCreated matching the obligation's aim — agent committed to the obligated task after activation
+    const aimFunctor = normInfo.aim?.includes("(") ? normInfo.aim.split("(")[0] : normInfo.aim
+    const goalCreatedEvent = aimFunctor
+        ? logAfter.find(e =>
+            e.message.type === "GoalCreated" &&
+            e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor))
+        : null
 
-    updateNormState("PermissionActivated", normInfo)
+    const explanation = [...activationEvents, ...maintenanceEvents, goalCreatedEvent].filter(Boolean)
+
+    updateNormState("ObligationActive", normInfo)
 
     return (
-        <Event type="Permission Activated" description={description}
+        <Event type="Obligation Active" description={description}
                timestamp={props.event.timestamp} filter={props.filter}
                log={props.log} level={Level.IMPLEMENTATION} explanation={explanation}/>
     )
@@ -56,4 +71,4 @@ function findConditionCauses(conditionStr, logBefore) {
     ).filter(Boolean)
 }
 
-export default PermissionActivated
+export default ObligationActive
