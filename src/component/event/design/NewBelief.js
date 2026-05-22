@@ -10,7 +10,7 @@ function NewBelief(props) {
     const belief = beliefEvent.literal
     const source = beliefEvent.source.value ? beliefEvent.source.value : ""
 
-    const normStateFunctors = ["active", "fulfilled", "unfulfilled", "inactive", "sanction"]
+    const normStateFunctors = ["activated", "fulfilled", "unfulfilled", "inactivated", "sanction"]
     if (normStateFunctors.includes(functor) && String(source).includes("npli")) return
 
     const cycleEvents = getCycleEvents(props.log, props.log.indexOf(props.event))
