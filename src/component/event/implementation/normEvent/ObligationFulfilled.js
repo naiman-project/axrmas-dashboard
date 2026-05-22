@@ -21,7 +21,7 @@ function ObligationFulfilled(props) {
     const logBefore = props.log.slice(0, currentIdx)
     const logAfter = props.log.slice(currentIdx + 1)
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActive"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     // GoalRemoved(achieved) may appear BEFORE or AFTER this event
