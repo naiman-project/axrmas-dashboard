@@ -22,8 +22,8 @@ function SanctionCreated(props) {
     const logBefore = props.log.slice(0, props.log.indexOf(props.event))
 
     const normViolation = logBefore.findLast(e =>
-        ["ObligationUnfulfilled", "ProhibitionUnfulfilled", "ObligationInactive",
-         "ProhibitionInactive", "PermissionInactive", "ObligationFulfilled", "ProhibitionFulfilled"]
+        ["ObligationUnfulfilled", "ProhibitionUnfulfilled", "ObligationInactivated",
+         "ProhibitionInactivated", "PermissionInactivated", "ObligationFulfilled", "ProhibitionFulfilled"]
             .includes(e.message.type)
         && (normId ? e.message.event.normInfo.normId.includes(normId) : true)
     )
