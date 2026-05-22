@@ -19,7 +19,7 @@ function ObligationUnfulfilled(props) {
     const logBefore = props.log.slice(0, currentIdx)
     const logAfter = props.log.slice(currentIdx + 1)
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActive"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "ObligationActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0
@@ -50,6 +50,32 @@ function ObligationUnfulfilled(props) {
             || e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
     )
 
+    // BeliefRemoved can also explain ObligationUnfulfilled:
+    // if the maintenance/activation condition belief was removed before the deadline fired
+    const maintenanceStr = normInfo.maintenanceCondition.value
+    const activationStr = normInfo.activationCondition.value
+    const condToCheck = maintenanceStr || activationStr
+    let beliefRemovedEvent = null
+    if (condToCheck && condToCheck.trim() !== "true") {
+      const functors = condToCheck.includes("(")
+    ? [...condToCheck.matchAll(/\b(not[\s(]+)?([a-z][a-z_]*)\s*\(/g)]
+        .map(m => ({ functor: m[2], negated: !!m[1] }))
+        .filter(({ functor }) => functor !== "not")
+    : [{ functor: condToCheck.trim().replace(/^not\s+/, "").trim(),
+         negated: /^not\s/.test(condToCheck.trim()) }]
+        .filter(({ functor }) => functor && functor !== "true");
+        for (const { functor, negated } of functors) {
+            const found = window.findLast(e => {
+                const t = e.message.type
+                const f = e.message.event.beliefInfo?.functor
+                return negated
+                    ? (t === "BeliefAdded" || t === "BeliefFromSrcAdded") && f === functor
+                    : (t === "BeliefRemoved" || t === "BeliefFromSrcRemoved") && f === functor
+            })
+            if (found) { beliefRemovedEvent = found; break }
+        }
+    }
+
     // Build description based on what caused the unfulfillment
     let causePart
     if (goalRemoved) {
@@ -66,7 +92,7 @@ function ObligationUnfulfilled(props) {
         + "\n- Aim: " + normInfo.aim
         + causePart + deadlinePart + sanctionsPart
 
-    const explanation = [activatedEvent, goalEvent, deadlineBelief].filter(Boolean)
+    const explanation = [activatedEvent, goalEvent, deadlineBelief, beliefRemovedEvent].filter(Boolean)
 
     updateNormState("ObligationUnfulfilled", normInfo)
 

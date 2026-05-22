@@ -31,7 +31,7 @@ function ProhibitionFulfilled(props) {
     const currentIdx = props.log.indexOf(props.event)
     const logBefore = props.log.slice(0, currentIdx)
 
-    const activatedEvent = logBefore.findLast(e => e.message.type === "ProhibitionActive"
+    const activatedEvent = logBefore.findLast(e => e.message.type === "ProhibitionActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
     const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0
