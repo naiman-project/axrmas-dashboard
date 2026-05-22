@@ -10,6 +10,7 @@ import BeliefRemoved from "./implementation/beliefEvent/BeliefRemoved";
 import GoalCreated from "./implementation/goalEvent/GoalCreated";
 import GoalRemoved from "./implementation/goalEvent/GoalRemoved";
 import GoalSuspended from "./implementation/goalEvent/GoalSuspended";
+import GoalResumed from "./implementation/goalEvent/GoalResumed";
 import IntentionCreated from "./implementation/intentionEvent/IntentionCreated";
 import IntentionRemoved from "./implementation/intentionEvent/IntentionRemoved";
 import IntentionSuspended from "./implementation/intentionEvent/IntentionSuspended";
@@ -26,16 +27,16 @@ import SelectedMessage from "./implementation/speechActMessageEvent/SelectedMess
 import SendMessage from "./implementation/speechActMessageEvent/SendMessage";
 import PlanSelected from "./implementation/goalEvent/PlanSelected";
 
-import ObligationActive from "./implementation/normEvent/ObligationActive";
+import ObligationActivated from "./implementation/normEvent/ObligationActivated";
 import ObligationFulfilled from "./implementation/normEvent/ObligationFulfilled";
 import ObligationUnfulfilled from "./implementation/normEvent/ObligationUnfulfilled";
-import ObligationInactive from "./implementation/normEvent/ObligationInactive";
-import ProhibitionActive from "./implementation/normEvent/ProhibitionActive";
+import ObligationInactivated from "./implementation/normEvent/ObligationInactivated";
+import ProhibitionActivated from "./implementation/normEvent/ProhibitionActivated";
 import ProhibitionFulfilled from "./implementation/normEvent/ProhibitionFulfilled";
 import ProhibitionUnfulfilled from "./implementation/normEvent/ProhibitionUnfulfilled";
-import ProhibitionInactive from "./implementation/normEvent/ProhibitionInactive";
-import PermissionActive from "./implementation/normEvent/PermissionActive";
-import PermissionInactive from "./implementation/normEvent/PermissionInactive";
+import ProhibitionInactivated from "./implementation/normEvent/ProhibitionInactivated";
+import PermissionActivated from "./implementation/normEvent/PermissionActivated";
+import PermissionInactivated from "./implementation/normEvent/PermissionInactivated";
 import SanctionRuleApplicable from "./implementation/normEvent/SanctionRuleApplicable";
 import SanctionCreatedImpl from "./implementation/normEvent/SanctionCreated";
 
@@ -46,10 +47,10 @@ import BDIBeliefRemoved from "./design/BeliefRemoved";
 import NewIntention from "./design/NewIntention";
 import NewGoal from "./design/NewGoal";
 import IntentionAccomplishedFailed from "./design/IntentionAccomplishedFailed";
-import NormActive from "./design/NormActive";
+import NormActivated from "./design/NormActivated";
 import NormFulfilled from "./design/NormFulfilled";
 import NormUnfulfilled from "./design/NormUnfulfilled";
-import NormInactive from "./design/NormInactive";
+import NormInactivated from "./design/NormInactivated";
 import SanctionCreatedDesign from "./design/SanctionCreated";
 
 const EventMapping = {
@@ -64,6 +65,7 @@ const EventMapping = {
     GoalCreated: {implementation: <GoalCreated/>, design: <NewGoal/>},
     GoalRemoved: {implementation: <GoalRemoved/>, design: <GoalAchievedAndRemoved/>},
     GoalSuspended: {implementation: <GoalSuspended/>, design: <></>},
+    GoalResumed: {implementation: <GoalResumed/>, design: <></>},
     PlanSelected: {implementation: <PlanSelected/>, design: <></>},
     IntentionCreated: {implementation: <IntentionCreated/>, design: <NewIntention/>},
     IntentionRemoved: {implementation: <IntentionRemoved/>, design: <IntentionAccomplishedFailed/>},
@@ -81,16 +83,16 @@ const EventMapping = {
     SelectedMessage: {implementation: <SelectedMessage/>, design: <></>},
     SendMessage: {implementation: <SendMessage/>, design: <ActionExecuted/>},
 
-    ObligationActive:    {implementation: <ObligationActive/>,    design: <NormActive/>},
+    ObligationActivated:    {implementation: <ObligationActivated/>,    design: <NormActivated/>},
     ObligationFulfilled:    {implementation: <ObligationFulfilled/>,    design: <NormFulfilled/>},
     ObligationUnfulfilled:  {implementation: <ObligationUnfulfilled/>,  design: <NormUnfulfilled/>},
-    ObligationInactive:     {implementation: <ObligationInactive/>,     design: <NormInactive/>},
-    ProhibitionActive:   {implementation: <ProhibitionActive/>,   design: <NormActive/>},
+    ObligationInactivated:  {implementation: <ObligationInactivated/>,  design: <NormInactivated/>},
+    ProhibitionActivated:   {implementation: <ProhibitionActivated/>,   design: <NormActivated/>},
     ProhibitionFulfilled:   {implementation: <ProhibitionFulfilled/>,   design: <NormFulfilled/>},
     ProhibitionUnfulfilled: {implementation: <ProhibitionUnfulfilled/>, design: <NormUnfulfilled/>},
-    ProhibitionInactive:    {implementation: <ProhibitionInactive/>,    design: <NormInactive/>},
-    PermissionActive:    {implementation: <PermissionActive/>,    design: <NormActive/>},
-    PermissionInactive:     {implementation: <PermissionInactive/>,     design: <NormInactive/>},
+    ProhibitionInactivated: {implementation: <ProhibitionInactivated/>, design: <NormInactivated/>},
+    PermissionActivated:    {implementation: <PermissionActivated/>,    design: <NormActivated/>},
+    PermissionInactivated:  {implementation: <PermissionInactivated/>,  design: <NormInactivated/>},
     SanctionRuleApplicable:    {implementation: <SanctionRuleApplicable/>,    design: <></>},
     SanctionCreated:        {implementation: <SanctionCreatedImpl/>,    design: <SanctionCreatedDesign/>},
 
