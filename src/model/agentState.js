@@ -3,7 +3,7 @@ export const agentState = {
     desire: {},
     speechAct: {tell: [], achieve: [], signal: []},
     belief: {self: [], percept: [], others: []},
-    norm: {active: {}, fulfilled: [], unfulfilled: [], inactive: []}
+    norm: {activated: {}, fulfilled: [], unfulfilled: [], inactivated: []}
 }
 
 export function resetState() {
@@ -11,7 +11,7 @@ export function resetState() {
     agentState.belief = {self: [], percept: [], others: []}
     agentState.speechAct = {tell: [], achieve: [], signal: []}
     agentState.desire = {}
-    agentState.norm = {active: {}, fulfilled: [], unfulfilled: [], inactive: []}
+    agentState.norm = {activated: {}, fulfilled: [], unfulfilled: [], inactivated: []}
 }
 
 export function getIntentionReason(desire, intentionInfo) {
@@ -51,26 +51,26 @@ export function getCycleEvents(log, index) {
 export function updateNormState(eventType, normInfo) {
     const normId = normInfo.normId
     switch (eventType) {
-        case "ObligationActive":
-        case "ProhibitionActive":
-        case "PermissionActive":
-            agentState.norm.active[normId] = normInfo
+        case "ObligationActivated":
+        case "ProhibitionActivated":
+        case "PermissionActivated":
+            agentState.norm.activated[normId] = normInfo
             break
         case "ObligationFulfilled":
         case "ProhibitionFulfilled":
-            delete agentState.norm.active[normId]
+            delete agentState.norm.activated[normId]
             agentState.norm.fulfilled.push(normId)
             break
         case "ObligationUnfulfilled":
         case "ProhibitionUnfulfilled":
-            delete agentState.norm.active[normId]
+            delete agentState.norm.activated[normId]
             agentState.norm.unfulfilled.push(normId)
             break
-        case "ObligationInactive":
-        case "ProhibitionInactive":
-        case "PermissionInactive":
-            delete agentState.norm.active[normId]
-            agentState.norm.inactive.push(normId)
+        case "ObligationInactivated":
+        case "ProhibitionInactivated":
+        case "PermissionInactivated":
+            delete agentState.norm.activated[normId]
+            agentState.norm.inactivated.push(normId)
             break
         default:
             break
@@ -78,5 +78,5 @@ export function updateNormState(eventType, normInfo) {
 }
 
 export function getActiveNormsForAgent(agent) {
-    return Object.values(agentState.norm.active).filter(n => n.agent === agent)
+    return Object.values(agentState.norm.activated).filter(n => n.agent === agent)
 }

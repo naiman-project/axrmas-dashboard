@@ -19,7 +19,7 @@ function SanctionRuleApplicable(props) {
 
     const normEvent = logBefore.findLast(e =>
         ["ObligationUnfulfilled", "ProhibitionUnfulfilled",
-         "ObligationInactive",    "ProhibitionInactive",   "PermissionInactive",
+         "ObligationInactivated",    "ProhibitionInactivated",   "PermissionInactivated",
          "ObligationFulfilled",   "ProhibitionFulfilled"]
             .includes(e.message.type)
         && e.message.event.normInfo.normId.includes(sanctionInfo.normId)
