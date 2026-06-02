@@ -17,9 +17,7 @@ function ProhibitionInactivated(props) {
 
     const eventIdx = props.log.indexOf(props.event)
     const logBefore = props.log.slice(0, eventIdx)
-    // Due to the NPL async notifier, the belief-removal that caused the norm to go
-    // inactive may be logged a few events AFTER the ProhibitionInactivated event itself.
-    // We therefore also search a small window of events immediately following it.
+
     const logAfterWindow = props.log.slice(eventIdx + 1, eventIdx + 15)
     const maintenanceStr = normInfo.maintenanceCondition.value
     const activationStr = normInfo.activationCondition.value

@@ -86,8 +86,6 @@ const deadlineBelief = window.findLast(e =>
             if (found) { beliefRemovedEvent = found; break }
         }
     }
-
-    // Build description based on what caused the unfulfillment
     let causePart
     if (goalRemoved) {
         const result = goalRemoved.message.event.result ?? goalRemoved.message.event.goalStates

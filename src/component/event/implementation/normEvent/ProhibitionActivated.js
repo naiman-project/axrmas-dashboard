@@ -31,9 +31,7 @@ function ProhibitionActivated(props) {
     const maintenanceEvents = maintenanceStr && maintenanceStr !== activationStr
         ? findConditionCauses(maintenanceStr, logBefore) : []
 
-    // Table 1: ProhibitionActivated is explained only by BeliefAdded / BeliefRemoved.
-    // GoalRemoved and GoalSuspended are in the reverse direction (Table 2): those mental
-    // events are explained BY ProhibitionActivated, not the other way around.
+  
     const explanation = [...activationEvents, ...maintenanceEvents].filter(Boolean)
 
     updateNormState("ProhibitionActivated", normInfo)

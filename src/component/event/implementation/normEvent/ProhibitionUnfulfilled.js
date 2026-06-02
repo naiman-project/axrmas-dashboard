@@ -18,7 +18,7 @@ function ProhibitionUnfulfilled(props) {
     const activatedEvent = logBefore.findLast(e => e.message.type === "ProhibitionActivated"
         && e.message.event.normInfo.normId === normInfo.normId)
 
-    // GoalRemoved(achieved) means the agent completed the prohibited goal
+   
     let goalAchieved = logBefore.findLast(e =>
         e.message.type === "GoalRemoved"
         && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)

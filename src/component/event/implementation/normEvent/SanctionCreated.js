@@ -16,10 +16,7 @@ function SanctionCreated(props) {
         && e.message.event.sanctionInfo.sanction === sanctionInfo.sanction
     )
 
-    // BeliefAdded that satisfied the sanction rule's applicable condition —
-    // this is the agent mental state event that caused the rule to fire.
-    // Note: linking to the triggering norm event (e.g. ProhibitionUnfulfilled) is intentionally
-    // avoided here — norm events are explained by agent mental state, not by other norm events.
+  
     const applicableConditionStr = sanctionRuleApplied?.message.event.sanctionInfo.applicableCondition?.value
     const applicableFunctor = applicableConditionStr && applicableConditionStr.trim() !== "true"
         ? (applicableConditionStr.includes("(")

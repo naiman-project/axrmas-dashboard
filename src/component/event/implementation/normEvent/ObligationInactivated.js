@@ -59,7 +59,7 @@ function ObligationInactivated(props) {
 function findInactiveCauses(conditionStr, logBefore, logAfterWindow = []) {
     if (!conditionStr || conditionStr.trim() === "true") return []
 
-    // Handles both functor(args) and zero-arity bare predicates like picker_ready
+ 
     const functors = conditionStr.includes("(")
         ? [...conditionStr.matchAll(/\b(not[\s(]+)?([a-z][a-z_]*)\s*\(/g)]
             .map(m => ({ functor: m[2], negated: !!m[1] }))
