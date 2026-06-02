@@ -55,9 +55,33 @@ function ProhibitionFulfilled(props) {
          e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
     )
 
-    const fulfillEvent = goalRemovedEvent || deadlineBeliefEvent
 
-    const explanation = [activatedEvent, fulfillEvent].filter(Boolean)
+    // BeliefRemoved — maintenance/activation condition was removed
+    const maintenanceStr = normInfo.maintenanceCondition?.value
+    const activationStr = normInfo.activationCondition?.value
+    const condToCheck = maintenanceStr || activationStr
+    let beliefRemovedEvent = null
+    if (condToCheck && condToCheck.trim() !== "true") {
+        const functors = condToCheck.includes("(")
+            ? [...condToCheck.matchAll(/\b(not[\s(]+)?([a-z][a-z_]*)\s*\(/g)]
+                .map(m => ({ functor: m[2], negated: !!m[1] }))
+                .filter(({ functor }) => functor !== "not")
+            : [{ functor: condToCheck.trim().replace(/^not\s+/, "").trim(),
+                 negated: /^not\s/.test(condToCheck.trim()) }]
+                .filter(({ functor }) => functor && functor !== "true")
+        for (const { functor, negated } of functors) {
+            const found = window.findLast(e => {
+                const t = e.message.type
+                const f = e.message.event.beliefInfo?.functor
+                return negated
+                    ? (t === "BeliefAdded" || t === "BeliefFromSrcAdded") && f === functor
+                    : (t === "BeliefRemoved" || t === "BeliefFromSrcRemoved") && f === functor
+            })
+            if (found) { beliefRemovedEvent = found; break }
+        }
+    }
+
+    const explanation = [goalRemovedEvent, deadlineBeliefEvent, beliefRemovedEvent].filter(Boolean)
 
     updateNormState("ProhibitionFulfilled", normInfo)
 

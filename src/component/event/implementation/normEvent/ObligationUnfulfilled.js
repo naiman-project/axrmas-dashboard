@@ -7,7 +7,9 @@ function ObligationUnfulfilled(props) {
     const normName = normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId
 
     const deadlinePart = normInfo.timeDeadline.value
-        ? "\n- Time deadline was: " + normInfo.timeDeadline.value
+    ? "\n- Time deadline was: " + normInfo.timeDeadline.value
+    : normInfo.stateDeadline.value
+        ? "\n- State deadline was: " + normInfo.stateDeadline.value
         : ""
 
     const sanctionsPart = normInfo.ifUnfulfilledSanctions.length > 0
@@ -25,15 +27,19 @@ function ObligationUnfulfilled(props) {
     const activatedIdx = activatedEvent ? props.log.indexOf(activatedEvent) : 0
     const window = props.log.slice(activatedIdx, currentIdx)
 
-    let goalRemoved = window.findLast(e =>
-        e.message.type === "GoalRemoved"
-        && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
-    )
-    if (!goalRemoved) {
-        goalRemoved = logAfter.find(e =>
-            e.message.type === "GoalRemoved"
+ let goalRemoved = window.findLast(e => {
+        const result = e.message.event.result ?? e.message.event.goalStates
+        return e.message.type === "GoalRemoved"
             && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
-        )
+            && (result === "failed" || result === "dropped")
+    })
+    if (!goalRemoved) {
+        goalRemoved = logAfter.find(e => {
+            const result = e.message.event.result ?? e.message.event.goalStates
+            return e.message.type === "GoalRemoved"
+                && e.message.event.goalInfo?.goalFunctor?.startsWith(aimFunctor)
+                && (result === "failed" || result === "dropped")
+        })
     }
 
     const goalSuspended = window.findLast(e =>
@@ -43,12 +49,17 @@ function ObligationUnfulfilled(props) {
 
     const goalEvent = goalRemoved || goalSuspended
 
-    const DEADLINE_FUNCTORS = ["expired", "deadline", "ttl", "now", "tick", "timeout", "time"]
-    const deadlineBelief = window.findLast(e =>
-        e.message.type === "BeliefAdded"
-        && (DEADLINE_FUNCTORS.includes(e.message.event.beliefInfo?.functor)
-            || e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
-    )
+   const DEADLINE_FUNCTORS = ["expired", "deadline", "ttl", "now", "tick", "timeout", "time"]
+const deadlineFunctor = normInfo.stateDeadline?.value?.includes("(")
+    ? normInfo.stateDeadline.value.split("(")[0].trim()
+    : normInfo.stateDeadline?.value?.trim()
+
+const deadlineBelief = window.findLast(e =>
+    e.message.type === "BeliefAdded"
+    && (e.message.event.beliefInfo?.functor === deadlineFunctor
+        || DEADLINE_FUNCTORS.includes(e.message.event.beliefInfo?.functor)
+        || e.message.event.beliefInfo?.sources?.some(s => String(s).includes("npli")))
+)
 
     // BeliefRemoved can also explain ObligationUnfulfilled:
     // if the maintenance/activation condition belief was removed before the deadline fired
@@ -82,7 +93,7 @@ function ObligationUnfulfilled(props) {
         const result = goalRemoved.message.event.result ?? goalRemoved.message.event.goalStates
         causePart = "\n- Goal state: " + result
     } else if (goalSuspended) {
-        causePart = "\n- Goal state: dropped"
+        causePart = "\n- Goal state: suspended"
     } else {
         causePart = "\n- Deadline expired (aim never attempted)"
     }
@@ -92,7 +103,7 @@ function ObligationUnfulfilled(props) {
         + "\n- Aim: " + normInfo.aim
         + causePart + deadlinePart + sanctionsPart
 
-    const explanation = [activatedEvent, goalEvent, deadlineBelief, beliefRemovedEvent].filter(Boolean)
+    const explanation = [goalEvent, deadlineBelief, beliefRemovedEvent].filter(Boolean)
 
     updateNormState("ObligationUnfulfilled", normInfo)
 
