@@ -75,7 +75,7 @@ function NormUnfulfilled(props) {
              + sanctionsPart +" applied"
     } else {
         description = r(normInfo.agent) + " violated prohibition " + r(normName)
-            + "performed the forbidden action " + r(normInfo.aim)
+            + "performed the forbidden action " + r(normInfo.aim) + " "
             + "sanctions: " + sanctionsPart
     }
 
