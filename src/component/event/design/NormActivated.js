@@ -34,11 +34,16 @@ function NormActivated(props) {
     let description
     switch (normInfo.normType) {
         case "obligation":
-            description = r(normInfo.agent) + " is obligated to " + r(normInfo.aim)
-                + " because " + r(activationStr) + " became true (norm: " + r(normName) + ")"
-                + (maintenanceStr && maintenanceStr !== activationStr ? "stays active while: " + r(maintenanceStr) : "")
-                + "deadline: " + deadlinePart
-                + "sanctions if violated: " + sanctionsPart
+            // description = r(normInfo.agent) + " is obligated to " + r(normInfo.aim)
+            //     + " because " + r(activationStr) + " became true (norm: " + r(normName) + ")"
+            //     + (maintenanceStr && maintenanceStr !== activationStr ? "stays active while: " + r(maintenanceStr) : "")
+            //     + "deadline: " + deadlinePart
+            //     + "sanctions if violated: " + sanctionsPart
+
+        description =
+        `The event ${r(activationStr)} activated an obligation requiring ${r(normInfo.agent)} ` +
+        `to ${r(normInfo.aim)}. The obligation must be fulfilled within ${deadlinePart}; ` +
+        `otherwise, the sanction ${sanctionsPart} will be applied.`;
             break
         case "prohibition":
             description = r(normInfo.agent) + " is prohibited from performing " + r(normInfo.aim)

@@ -70,9 +70,9 @@ function NormUnfulfilled(props) {
     const type = "Norm Unfulfilled"
     let description
     if (normInfo.normType === "obligation") {
-        description = r(normInfo.agent) + " violated obligation " + r(normName)
-            + "failed to achieve " + r(normInfo.aim) + " before the deadline"
-            + "sanctions: " + sanctionsPart
+        description = r(normInfo.agent) + " violated the norm and " +" "
+            + "failed to achieve " + r(normInfo.aim) + " before the deadline," +" "+ "therefore "
+             + sanctionsPart +" applied"
     } else {
         description = r(normInfo.agent) + " violated prohibition " + r(normName)
             + "performed the forbidden action " + r(normInfo.aim)

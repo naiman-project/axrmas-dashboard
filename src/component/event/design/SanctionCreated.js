@@ -17,7 +17,7 @@ function SanctionCreated(props) {
     const beliefStr = sanctionInfo.consequence?.value ?? sanctionStr
     const description = "A sanction was applied because norm " + r(normIdDisplay)
         + (eventType ? " was " + eventType : "")
-        + "consequence: " + r(beliefStr)
+        // + "consequence: " + r(beliefStr)
 
     const logBefore = props.log.slice(0, props.log.indexOf(props.event))
 
