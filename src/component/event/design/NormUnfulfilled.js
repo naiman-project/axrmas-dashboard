@@ -3,7 +3,7 @@ import {Level} from "../../../model/Level"
 
 function NormUnfulfilled(props) {
     const normInfo = props.event.message.event.normInfo
-    const normName = ((normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId)).replace(/^n_/, "")
+    // const normName = ((normInfo.normId.match(/norm (\S+):/)?.[1] ?? normInfo.normId)).replace(/^n_/, "")
 
     const activatedType = normInfo.normType.charAt(0).toUpperCase()
         + normInfo.normType.slice(1) + "Activated"
