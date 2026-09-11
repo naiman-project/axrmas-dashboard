@@ -15,6 +15,15 @@ function NormActivated(props) {
     }
     const rSanction = s => r(typeof s === "object" && s !== null ? (s.type || s.name || s.id || s.sanction || "") : String(s ?? "").replace(/^s_/, ""))
 
+    const rAim = a => {
+        if (a.contains("realize(arc") || a.contains("realized(arc")) {
+            return "realize the regulation architecture " + normInfo.substring(a.indexOf("arc"))
+        }
+        if (a.contains("realize(proc") || a.contains("realized(proc")) {
+            return "realize the regulation process " + normInfo.substring(a.indexOf("proc"))
+        }
+    }
+
     const deadlinePart = normInfo.timeDeadline.value
         || normInfo.stateDeadline.value
         || "none"
@@ -32,28 +41,29 @@ function NormActivated(props) {
     const explanation = [...activationEvents, ...maintenanceEvents]
 
     let description
+
     switch (normInfo.normType) {
         case "obligation":
-            // description = r(normInfo.agent) + " is obligated to " + r(normInfo.aim)
-            //     + " because " + r(activationStr) + " became true (norm: " + r(normName) + ")"
-            //     + (maintenanceStr && maintenanceStr !== activationStr ? "stays active while: " + r(maintenanceStr) : "")
-            //     + "deadline: " + deadlinePart
-            //     + "sanctions if violated: " + sanctionsPart
+            description = r(normInfo.agent) + " is obliged to " + rAim(normInfo.aim)
+                + " because " + r(activationStr) + " became true (norm: " + r(normName) + ")"
+                + (maintenanceStr && maintenanceStr !== activationStr ? " stays active while: " + r(maintenanceStr) : "")
+                + "deadline: " + deadlinePart
+                + "sanctions if violated: " + sanctionsPart
 
-        description =
-        `The event ${r(activationStr)} activated an obligation requiring ${r(normInfo.agent)} ` +
-        `to ${r(normInfo.aim)}. The obligation must be fulfilled within ${deadlinePart}; ` +
-        `otherwise, the sanction ${sanctionsPart} will be applied.`;
+        // description =
+        // `The event ${r(activationStr)} activated an obligation requiring ${r(normInfo.agent)} ` +
+        // `to ${r(normInfo.aim)}. The obligation must be fulfilled within ${deadlinePart}; ` +
+        // `otherwise, the sanction ${sanctionsPart} will be applied.`;
             break
         case "prohibition":
-            description = r(normInfo.agent) + " is prohibited from performing " + r(normInfo.aim)
+            description = r(normInfo.agent) + " is prohibited from performing " + rAim(normInfo.aim)
                 + " because " + r(activationStr) + " became true (norm: " + r(normName) + ")"
                 + (maintenanceStr && maintenanceStr !== activationStr ? "stays active while: " + r(maintenanceStr) : "")
                 + "deadline: " + deadlinePart
                 + "sanctions if violated: " + sanctionsPart
             break
         case "permission":
-            description = r(normInfo.agent) + " is permitted to " + r(normInfo.aim)
+            description = r(normInfo.agent) + " is permitted to " + rAim(normInfo.aim)
                 + " while " + r(activationStr) + " holds (norm: " + r(normName) + ")"
                 + (maintenanceStr && maintenanceStr !== activationStr ? "permitted while: " + r(maintenanceStr) : "")
                 + "expires: " + (normInfo.timeDeadline.value || normInfo.stateDeadline.value || "when condition drops")
