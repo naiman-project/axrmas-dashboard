@@ -16,10 +16,10 @@ function NormActivated(props) {
     const rSanction = s => r(typeof s === "object" && s !== null ? (s.type || s.name || s.id || s.sanction || "") : String(s ?? "").replace(/^s_/, ""))
 
     const rAim = a => {
-        if (a.contains("realize(arc") || a.contains("realized(arc")) {
+        if (a.includes("realize(arc") || a.includes("realized(arc")) {
             return "realize the regulation architecture " + normInfo.substring(a.indexOf("arc"))
         }
-        if (a.contains("realize(proc") || a.contains("realized(proc")) {
+        if (a.includes("realize(proc") || a.includes("realized(proc")) {
             return "realize the regulation process " + normInfo.substring(a.indexOf("proc"))
         } else {
             return r(a)
