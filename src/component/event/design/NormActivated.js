@@ -21,6 +21,8 @@ function NormActivated(props) {
         }
         if (a.contains("realize(proc") || a.contains("realized(proc")) {
             return "realize the regulation process " + normInfo.substring(a.indexOf("proc"))
+        } else {
+            return r(a)
         }
     }
 
